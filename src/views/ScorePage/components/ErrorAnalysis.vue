@@ -687,6 +687,7 @@ const resetGlobalFilters = () => {
   boxData.value = []
   heatData.value = []
   tableData.value = []
+  lineData.value = []
   total.value = 0
   currentPage.value = 1
   sortField.value = ''

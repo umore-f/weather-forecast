@@ -114,33 +114,6 @@
         </el-col>
       </el-row>
     </div>
-
-    <!-- 雷达图手动范围配置 -->
-    <!-- <div v-if="localChartType === 'radar'" class="extra-controls">
-      <el-row :gutter="20">
-        <el-col :span="24">
-          <div class="control-group">
-            <div class="control-header">
-              <label>雷达图轴范围（留空则自动计算）</label>
-            </div>
-            <div v-if="isRadarRangeExpanded" class="radar-range-config">
-              <div v-for="field in localSelectedFields" :key="field" class="range-item">
-                <span class="field-label">{{ getFieldLabel(field) }}</span>
-                <el-input-number v-model="radarRangeManual[field].min" :placeholder="`最小值`" size="small"
-                  style="width: 120px; margin-right: 10px;" :controls="false" />
-                <span>~</span>
-                <el-input-number v-model="radarRangeManual[field].max" :placeholder="`最大值`" size="small"
-                  style="width: 120px; margin-left: 10px;" :controls="false" />
-              </div>
-              <div class="range-buttons">
-                <el-button type="primary" size="small" @click="applyRadarRanges">应用手动范围</el-button>
-                <el-button size="small" @click="resetRadarRanges">重置为自动</el-button>
-              </div>
-            </div>
-          </div>
-        </el-col>
-      </el-row>
-    </div> -->
   </div>
 </template>
 

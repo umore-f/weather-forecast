@@ -563,7 +563,10 @@ const fetchLineData = async () => {
       source: globalFilterSource.value,
       dateRange: globalFilterDateRange.value
     })
-    if (res.data?.code === 200) lineData.value = res.data.data || []
+    if (res.data?.code === 200) {
+      lineData.value = res.data.data || []
+      updateKPIs()
+    }
     else lineData.value = []
   } catch (err) {
     console.error(err)
@@ -661,7 +664,10 @@ const fetchHeatmapData = async () => {
       field: heatmapField.value,
       dateRange: globalFilterDateRange.value
     })
-    if (res.data?.code === 200) heatmapData.value = res.data.data || []
+    if (res.data?.code === 200) {
+      heatmapData.value = res.data.data || []
+      updateKPIs()
+    }
     else heatmapData.value = []
   } catch (err) {
     console.error(err)
@@ -932,9 +938,21 @@ const refreshAllCharts = async () => {
 const resetGlobalFilters = () => {
   globalFilterCity.value = []
   globalFilterSource.value = []
+  kpiList.value = [
+  { title: '整体平均分', value: '--', icon: '📊', class: 'kpi-primary', trend: null },
+  { title: '最高分数据源', value: '--', icon: '🏅', class: 'kpi-success', trend: null },
+  { title: '最优城市', value: '--', icon: '🌆', class: 'kpi-warning', trend: null },
+  { title: '数据覆盖天数', value: '--', icon: '📅', class: 'kpi-info', trend: null }
+  ]
+  barData.value = []
+  radarData.value = []
+  lineData.value = []
+  heatmapData.value = []
+  parallelData.value = []
+  tableData.value = []
   globalFilterDateRange.value = null
   drillCity.value = ''
-  refreshAllCharts()
+  // refreshAllCharts()
 }
 
 watch(loaded, (isLoaded) => {

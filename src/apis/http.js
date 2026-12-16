@@ -1,6 +1,6 @@
 // src/utils/http.js
 import axios from 'axios'
-
+console.log('VITE_API_BASE =', import.meta.env.VITE_API_BASE)
 const httpInstance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE,
   timeout: 10000,

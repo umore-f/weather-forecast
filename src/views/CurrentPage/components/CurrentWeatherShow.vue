@@ -248,7 +248,6 @@ const startPolling = () => {
     pollingTimer.value = setTimeout(poll, 2 * 60 * 60 * 1000)
   }
 
-  // 立即执行第一次拉取（不再依赖 onMounted 中的手动调用）
   poll()
 }
 
